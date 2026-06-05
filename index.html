@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Importa Aksesuāri — Riga's Premier Collector's Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8CC7A;
+  --gold-dim:#8B6F35;
+  --obsidian:#0A0A0B;
+  --dark:#111114;
+  --panel:#16161A;
+  --surface:#1E1E24;
+  --muted:#2A2A32;
+  --text:#F0EDE8;
+  --text-dim:#9A9690;
+  --text-faint:#5A5852;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--obsidian);color:var(--text);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.6;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;border-bottom:1px solid rgba(201,168,76,.12);background:rgba(10,10,11,.85);backdrop-filter:blur(20px);animation:fadeDown .8s ease both;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:.12em;color:var(--gold);font-weight:300;}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:.55rem 1.4rem;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;font-family:'Outfit',sans-serif;transition:background .3s,color .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--obsidian)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 3rem 4rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,.07) 0%, transparent 70%),radial-gradient(ellipse 40% 80% at 10% 60%, rgba(201,168,76,.04) 0%, transparent 60%);}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(201,168,76,.06) 1px, transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);}
+.hero-content{position:relative;z-index:2;max-width:900px;text-align:center;}
+.hero-eyebrow{font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:300;display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:2rem;animation:fadeUp .9s .2s ease both;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--gold-dim);}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:1.05;letter-spacing:-.01em;animation:fadeUp .9s .35s ease both;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:1rem;color:var(--text-dim);font-weight:300;max-width:520px;margin:2rem auto 0;line-height:1.8;animation:fadeUp .9s .5s ease both;}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:3rem;animation:fadeUp .9s .65s ease both;}
+.btn-primary{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:.85rem 2.2rem;background:var(--gold);color:var(--obsidian);border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;transition:opacity .3s,transform .2s;}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-ghost{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:.85rem 2.2rem;background:transparent;color:var(--text-dim);border:1px solid var(--muted);cursor:pointer;font-family:'Outfit',sans-serif;transition:border-color .3s,color .3s;}
+.btn-ghost:hover{border-color:var(--gold-dim);color:var(--text)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text-faint);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;animation:fadeUp .9s .9s ease both;}
+.scroll-line{width:1px;height:40px;background:var(--text-faint);animation:scrollPulse 2s 1.5s ease-in-out infinite;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);}
+.stat{padding:2.5rem 2rem;text-align:center;border-right:1px solid rgba(201,168,76,.1);opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s;}
+.stat:last-child{border-right:none}
+.stat.visible{opacity:1;transform:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--gold);}
+.stat-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-top:.4rem;}
+section{padding:6rem 3rem}
+.section-label{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.2;}
+.section-title em{font-style:italic;color:var(--gold)}
+.about{background:var(--dark)}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1100px;margin:0 auto;}
+.about-text{color:var(--text-dim);font-size:.95rem;line-height:1.9;margin-top:1.5rem}
+.about-visual{position:relative;aspect-ratio:4/5;background:var(--panel);border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.coin-art{position:absolute;width:180px;height:180px;border-radius:50%;border:2px solid rgba(201,168,76,.4);display:flex;align-items:center;justify-content:center;animation:rotateSlow 20s linear infinite;}
+.coin-art::before{content:'';position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(201,168,76,.2);}
+.coin-inner{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(201,168,76,.3), rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);animation:rotateSlow 20s linear infinite reverse;}
+.about-deco{position:absolute;font-family:'Cormorant Garamond',serif;font-size:10rem;font-weight:300;color:rgba(201,168,76,.04);line-height:1;bottom:-1rem;right:-1rem;}
+.services{background:var(--obsidian)}
+.services-head{text-align:center;margin-bottom:4rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.1);max-width:1100px;margin:0 auto;}
+.service-card{background:var(--obsidian);padding:2.5rem 2rem;position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s,background .3s;}
+.service-card.visible{opacity:1;transform:none}
+.service-card:hover{background:var(--panel)}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .4s ease;}
+.service-card:hover::after{width:100%}
+.service-icon{width:48px;height:48px;border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;color:var(--gold);font-size:1.2rem;}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;margin-bottom:.75rem;}
+.service-desc{color:var(--text-dim);font-size:.85rem;line-height:1.8}
+.collection{background:var(--dark)}
+.collection-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:center;}
+.collection-items{display:flex;flex-direction:column;gap:1px;background:rgba(201,168,76,.1)}
+.collection-item{background:var(--dark);padding:1.5rem;display:flex;align-items:center;gap:1.2rem;cursor:pointer;transition:background .3s;border-left:2px solid transparent;}
+.collection-item:hover,.collection-item.active{background:var(--panel);border-left-color:var(--gold);}
+.item-num{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-dim);font-weight:300;min-width:2rem;}
+.item-name{font-size:.9rem;font-weight:400;margin-bottom:.2rem}
+.item-type{font-size:.72rem;color:var(--text-dim);letter-spacing:.1em}
+.collection-showcase{aspect-ratio:3/4;background:var(--panel);border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.showcase-inner{display:flex;flex-direction:column;align-items:center;gap:2rem;padding:3rem;text-align:center;transition:opacity .4s,transform .4s;}
+.showcase-icon{width:120px;height:120px;border-radius:50%;border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:var(--gold);position:relative;}
+.showcase-icon::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(201,168,76,.12);animation:pulse 3s ease-in-out infinite;}
+.showcase-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--gold);}
+.showcase-desc{color:var(--text-dim);font-size:.85rem;line-height:1.8}
+.showcase-price{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);border-top:1px solid rgba(201,168,76,.2);padding-top:1.5rem;width:100%;}
+.contact{background:var(--panel)}
+.contact-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;}
+.contact-info{display:flex;flex-direction:column;gap:2rem;margin-top:2rem}
+.contact-row{display:flex;align-items:flex-start;gap:1rem}
+.contact-icon{width:36px;height:36px;min-width:36px;border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem;margin-top:.1rem;}
+.contact-label{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:.3rem}
+.contact-val{font-size:.9rem;color:var(--text-dim);line-height:1.6}
+.contact-form{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.form-field{background:var(--surface);border:1px solid rgba(201,168,76,.12);padding:.85rem 1.1rem;color:var(--text);font-family:'Outfit',sans-serif;font-size:.875rem;outline:none;transition:border-color .3s;width:100%;}
+.form-field:focus{border-color:rgba(201,168,76,.4)}
+.form-field::placeholder{color:var(--text-faint)}
+textarea.form-field{height:110px;resize:none}
+footer{padding:2.5rem 3rem;border-top:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:space-between;background:var(--obsidian);}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.1em;color:var(--gold);font-weight:300;}
+.footer-meta{font-size:.7rem;color:var(--text-faint);letter-spacing:.1em}
+.map-card{background:var(--surface);border:1px solid rgba(201,168,76,.12);padding:1.5rem;margin-top:1.5rem;position:relative;overflow:hidden;}
+.map-grid{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,18px);gap:2px;opacity:.3;margin-bottom:.8rem;}
+.map-dot{background:var(--gold-dim);border-radius:1px}
+.map-pin{position:absolute;top:1.8rem;left:50%;transform:translateX(-50%);width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 6px rgba(201,168,76,.15),0 0 0 12px rgba(201,168,76,.07);}
+.map-address{font-size:.8rem;color:var(--text-dim);line-height:1.7;margin-top:.5rem}
+.hours-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:.4rem 1rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-top:.75rem;}
+.hours-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:blink 2s ease-in-out infinite}
+.divider{display:flex;align-items:center;gap:1.5rem;margin:0 auto;max-width:400px;padding:1rem 0;}
+.div-line{flex:1;height:1px;background:rgba(201,168,76,.15)}
+.div-diamond{width:8px;height:8px;background:var(--gold-dim);transform:rotate(45deg);}
+
+@media(max-width:992px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links{display:none}
+  .about-inner, .collection-inner, .contact-inner{grid-template-columns:1fr;gap:3rem;}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid rgba(201,168,76,.1)}
+  .stat:nth-child(2n){border-right:none}
+}
+@media(max-width:576px){
+  .services-grid, .stats{grid-template-columns:1fr}
+  .stat{border-right:none}
+}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes rotateSlow{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.3)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Importa Aksesuāri</div>
+  <ul class="nav-links">
+    <li><a href="#about">Heritage</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Visit Us</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 1994 · Riga, Latvia</div>
+    <h1 class="hero-title">The Art of<br><em>Collecting,</em><br>Refined</h1>
+    <p class="hero-sub">Riga's most trusted destination for numismatic albums, accessories, and collector supplies — serving connoisseurs across the Baltic and beyond.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Explore Collection</button>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Find Us</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="stats" id="stats">
+  <div class="stat"><div class="stat-num" data-target="32">0</div><div class="stat-label">Years of Excellence</div></div>
+  <div class="stat"><div class="stat-num" data-target="5000">0</div><div class="stat-label">Products Available</div></div>
+  <div class="stat"><div class="stat-num" data-target="4">0</div><div class="stat-label">Collecting Categories</div></div>
+  <div class="stat"><div class="stat-num" data-target="1">0</div><div class="stat-label">Address in Riga</div></div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">Our Heritage</div>
+      <h2 class="section-title">Riga's <em>Oldest</em><br>Collector's Boutique</h2>
+      <p class="about-text">For over three decades, Importa Aksesuāri has been the cornerstone destination for serious collectors in the Baltic region. Our curated selection of albums, protective sleeves, reference books, and display accessories serves the most discerning tastes in numismatics, philately, and notaphily.</p>
+      <p class="about-text" style="margin-top:1.2rem">We carry items for coins, banknotes, stamps, medals, and orders — providing not just products, but expertise accumulated across generations of passionate collecting.</p>
+      <div class="hours-badge"><span class="hours-dot"></span> Open Mon – Fri · 10:00 – 17:00</div>
+    </div>
+    <div class="about-visual">
+      <div class="about-deco">IA</div>
+      <div style="animation:float 4s ease-in-out infinite">
+        <div class="coin-art"><div class="coin-inner">☽</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--obsidian);padding:1.5rem 3rem">
+  <div class="divider"><div class="div-line"></div><div class="div-diamond"></div><div class="div-line"></div></div>
+</div>
+
+<section class="services" id="services">
+  <div class="services-head">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Specialist <em>Services</em><br>&amp; Expertise</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">◈</div><div class="service-name">Collection Albums</div><p class="service-desc">Premium archival albums for coins, banknotes, stamps, and medals — sourced from leading European manufacturers.</p></div>
+    <div class="service-card"><div class="service-icon">◉</div><div class="service-name">Protective Accessories</div><p class="service-desc">Capsules, sleeves, holders, and display stands engineered to preserve your collection for generations.</p></div>
+    <div class="service-card"><div class="service-icon">◆</div><div class="service-name">Reference Literature</div><p class="service-desc">Specialist books and catalogues on numismatics, philately, and notaphily from around the world.</p></div>
+    <div class="service-card"><div class="service-icon">✦</div><div class="service-name">Collection Appraisal</div><p class="service-desc">Expert assessment of your collection with honest, informed valuations from seasoned specialists.</p></div>
+    <div class="service-card"><div class="service-icon">◇</div><div class="service-name">Tsarist Russia Covers</div><p class="service-desc">Exclusive presentation covers for Imperial Russian coins, banknotes, and stamps — a collector's statement piece.</p></div>
+    <div class="service-card"><div class="service-icon">❖</div><div class="service-name">Collector Guidance</div><p class="service-desc">Personalised recommendations on what to collect in Latvia and the Baltic — local insight, global standards.</p></div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div style="text-align:center;margin-bottom:3rem">
+    <div class="section-label">Curated Selection</div>
+    <h2 class="section-title">Featured <em>Categories</em></h2>
+  </div>
+  <div class="collection-inner">
+    <div class="collection-items">
+      <div class="collection-item active" onclick="selectItem(this,0)"><div class="item-num">01</div><div class="item-info"><div class="item-name">Numismatic Albums</div><div class="item-type">Coins &amp; Tokens</div></div></div>
+      <div class="collection-item" onclick="selectItem(this,1)"><div class="item-num">02</div><div class="item-info"><div class="item-name">Banknote Portfolios</div><div class="item-type">Paper Currency</div></div></div>
+      <div class="collection-item" onclick="selectItem(this,2)"><div class="item-num">03</div><div class="item-info"><div class="item-name">Philatelic Supplies</div><div class="item-type">Stamps &amp; Covers</div></div></div>
+      <div class="collection-item" onclick="selectItem(this,3)"><div class="item-num">04</div><div class="item-info"><div class="item-name">Medal Displays</div><div class="item-type">Awards &amp; Orders</div></div></div>
+      <div class="collection-item" onclick="selectItem(this,4)"><div class="item-num">05</div><div class="item-info"><div class="item-name">Tsarist Russia Cover</div><div class="item-type">Special Edition · 21 €</div></div></div>
+    </div>
+    <div class="collection-showcase">
+      <div class="showcase-inner" id="showcase">
+        <div class="showcase-icon">⊙</div>
+        <div class="showcase-title" id="sc-title">Numismatic Albums</div>
+        <div class="showcase-desc" id="sc-desc">Archival-grade albums with custom pages for every standard coin size. Acid-free materials protect your coins for decades to come.</div>
+        <div class="showcase-price" id="sc-price">From 8 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">Visit the Boutique</div>
+      <h2 class="section-title">Find Us in<br><em>Riga</em></h2>
+      <div class="contact-info">
+        <div class="contact-row"><div class="contact-icon">⌖</div><div><div class="contact-label">Address</div><div class="contact-val">Elizabetes iela 103 – 29<br>1st Floor, Riga, Latvia</div></div></div>
+        <div class="contact-row"><div class="contact-icon">◎</div><div><div class="contact-label">Telephone</div><div class="contact-val">+371 20 403 403</div></div></div>
+        <div class="contact-row"><div class="contact-icon">✉</div><div><div class="contact-label">Hours</div><div class="contact-val">Mon – Fri: 10:00 – 17:00<br><span style="font-size:.78rem;color:var(--text-faint)">Summer (Jun 23 – Sep 1): Tue – Thu only</span></div></div></div>
+      </div>
+      <div class="map-card">
+        <div class="map-grid" id="mapgrid"></div>
+        <div class="map-pin"></div>
+        <div class="map-address">📍 Elizabetes 103-29, Rīga — 5 min walk from Esplanade Park</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Send a<br><em>Message</em></h2>
+      <div class="contact-form">
+        <input class="form-field" type="text" placeholder="Your Name">
+        <input class="form-field" type="email" placeholder="Email Address">
+        <input class="form-field" type="text" placeholder="Subject">
+        <textarea class="form-field" placeholder="Your message…"></textarea>
+        <button class="btn-primary" style="align-self:flex-start">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Importa Aksesuāri</div>
+  <div class="footer-meta">Elizabetes 103-29 · Riga, Latvia · Est. 1994</div>
+  <div class="footer-meta">+371 20 403 403</div>
+</footer>
+
+<script>
+const items=[
+  {icon:'⊙',title:'Numismatic Albums',desc:'Archival-grade albums with custom pages for every standard coin size. Acid-free materials protect your coins for decades.',price:'From 8 €'},
+  {icon:'◈',title:'Banknote Portfolios',desc:'Elegant portfolios and sleeves for paper currency — from Soviet-era notes to modern Latvian collector editions.',price:'From 12 €'},
+  {icon:'✦',title:'Philatelic Supplies',desc:'Stamp albums, hinges, mounts, watermark detectors and magnifiers for the serious philatelist.',price:'From 5 €'},
+  {icon:'◆',title:'Medal Displays',desc:'Velvet-lined display cases and framing solutions for military medals, orders, and commemorative awards.',price:'From 18 €'},
+  {icon:'❖',title:'Tsarist Russia Cover',desc:"Exclusive presentation cover for coins, banknotes or stamps of Imperial Russia. A rare and beautiful collector's piece.",price:'21 €'},
+];
+
+function selectItem(el,idx){
+  document.querySelectorAll('.collection-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  const d=items[idx];
+  const sc=document.getElementById('showcase');
+  sc.style.opacity='0';
+  sc.style.transform='translateY(10px)';
+  setTimeout(()=>{
+    sc.innerHTML=`<div class="showcase-icon">${d.icon}</div><div class="showcase-title">${d.title}</div><div class="showcase-desc">${d.desc}</div><div class="showcase-price">${d.price}</div>`;
+    sc.style.transition='opacity .4s,transform .4s';
+    sc.style.opacity='1';
+    sc.style.transform='none';
+  },200);
+}
+
+const mg=document.getElementById('mapgrid');
+if(mg) {
+  for(let i=0;i<40;i++){
+    const d=document.createElement('div');
+    d.className='map-dot';
+    d.style.opacity=Math.random()>.4?'1':'0.3';
+    mg.appendChild(d);
+  }
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.classList.contains('stat')){
+        const el=e.target.querySelector('.stat-num');
+        const target=+el.dataset.target;
+        let start=0;const step=target/60;
+        const t=setInterval(()=>{
+          start+=step;
+          if(start>=target){
+            start=target;
+            clearInterval(t);
+          }
+          el.textContent=target>100?Math.round(start).toLocaleString():Math.round(start);
+        },18);
+      }
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.stat, .service-card').forEach(el=>obs.observe(el));
+</script>
+</body>
+                                                                                                                                                                                                                                                                               </html>
